@@ -1,0 +1,27 @@
+stages:
+  process:
+    cmd: python src/clean_data.py
+    deps:
+      - src/clean_data.py
+      - data/raw/Metro_Interstate_Traffic_Volume.csv.gz
+    outs:
+      - data/processed/traffic_cleaned.csv
+
+  featurize:
+    cmd: python src/features/build_features.py
+    deps:
+      - src/features/build_features.py
+      - data/processed/traffic_cleaned.csv
+    outs:
+      - data/processed/features.csv
+
+  train:
+    cmd: python src/models/train.py
+    deps:
+      - src/models/train.py
+      - data/processed/features.csv
+    outs:
+      - models/traffic_model.pkl
+    metrics:
+      - metrics.json:
+          cache: false

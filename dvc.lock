@@ -1,0 +1,54 @@
+schema: '2.0'
+stages:
+  process:
+    cmd: python src/clean_data.py
+    deps:
+    - path: data/raw/Metro_Interstate_Traffic_Volume.csv.gz
+      hash: md5
+      md5: 138299b75bf3b6f74cf039362e0d18f1
+      size: 405373
+    - path: src/clean_data.py
+      hash: md5
+      md5: 22fbfeecea4f362543be5960e22483e0
+      size: 1090
+    outs:
+    - path: data/processed/traffic_cleaned.csv
+      hash: md5
+      md5: 83eeaf68278e12677b223c067932a4b2
+      size: 3236053
+  featurize:
+    cmd: python src/features/build_features.py
+    deps:
+    - path: data/processed/traffic_cleaned.csv
+      hash: md5
+      md5: 83eeaf68278e12677b223c067932a4b2
+      size: 3236053
+    - path: src/features/build_features.py
+      hash: md5
+      md5: 7badeade22a31c493b9dcd2d503a8908
+      size: 1484
+    outs:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: d0e82be7e47d81814947369d9b8591f7
+      size: 15111843
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: d0e82be7e47d81814947369d9b8591f7
+      size: 15111843
+    - path: src/models/train.py
+      hash: md5
+      md5: 6e3f62c269282f67df2545ef231fae7a
+      size: 2039
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 8047059864d96adab247fb5ecaaaf3cb
+      size: 130
+    - path: models/traffic_model.pkl
+      hash: md5
+      md5: 07e62d082848f7553ac8bbf06d753300
+      size: 11328721
